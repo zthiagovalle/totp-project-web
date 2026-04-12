@@ -31,7 +31,7 @@ export interface TotpCodeGeneratorProps {
 export interface TotpCodeListProps {
   title: string;
   codes: TotpCodeItem[];
-  colorPalette: string;
+  variant: "orange" | "blue";
 }
 
 export interface TotpCodeTimelineProps {

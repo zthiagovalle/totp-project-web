@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import generateTotpCode from "../features/generateTotpCode";
-import type { TotpCodeItem, UseTotpTimelineReturn } from "../types";
+import generateTotpCode from "@/lib/generate-totp-code";
+import type { TotpCodeItem, UseTotpTimelineReturn } from "@/types";
 
 export default function useTotpTimeline({
   secretKey,

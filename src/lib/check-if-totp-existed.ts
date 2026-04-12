@@ -1,5 +1,5 @@
-import type { TotpHistoryResult } from "../types";
-import generateTotpCode from "./generateTotpCode";
+import type { TotpHistoryResult } from "@/types";
+import generateTotpCode from "./generate-totp-code";
 
 export default async function checkIfTotpExisted(
   secretKey: string,

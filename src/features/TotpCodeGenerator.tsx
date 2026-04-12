@@ -11,12 +11,13 @@ import {
 import { useEffect, useState } from "react";
 import { useDebounce } from "use-debounce";
 import useTotp from "../hooks/useTotp";
+import type { TotpCodeGeneratorProps } from "../types";
 
 export default function TotpCodeGenerator({
   secretKey,
   setSecretKey,
   setTotpCode,
-}) {
+}: TotpCodeGeneratorProps) {
   const { totpCode, timeLeft, hasInvalidSecretKey } = useTotp(secretKey);
   const [inputValue, setInputValue] = useState(secretKey);
   const debouncedValue = useDebounce(inputValue, 300)[0];

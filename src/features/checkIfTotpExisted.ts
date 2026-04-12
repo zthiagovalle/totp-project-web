@@ -1,6 +1,11 @@
+import type { TotpHistoryResult } from "../types";
 import generateTotpCode from "./generateTotpCode";
 
-export default async function checkIfTotpExisted(secretKey, totpCode, days) {
+export default async function checkIfTotpExisted(
+  secretKey: string,
+  totpCode: string,
+  days: number,
+): Promise<TotpHistoryResult> {
   if (!secretKey || !totpCode || !days) {
     throw new Error("All parameters (secretKey, totpCode, days) are required.");
   }
@@ -40,7 +45,9 @@ export default async function checkIfTotpExisted(secretKey, totpCode, days) {
         };
       }
     } catch (error) {
-      throw new Error(`Fail to generate TOTP at ${ts}: ${error.message}`);
+      throw new Error(
+        `Fail to generate TOTP at ${ts}: ${(error as Error).message}`,
+      );
     }
   }
 

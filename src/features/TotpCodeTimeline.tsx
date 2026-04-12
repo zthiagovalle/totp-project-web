@@ -1,8 +1,12 @@
 import { Flex, Separator } from "@chakra-ui/react";
 import useTotpTimeline from "../hooks/useTotpTimeline";
+import type { TotpCodeTimelineProps } from "../types";
 import TotpCodeList from "./TotpCodeList";
 
-export default function TotpCodeTimeline({ secretKey, totpCode }) {
+export default function TotpCodeTimeline({
+  secretKey,
+  totpCode,
+}: TotpCodeTimelineProps) {
   const { upcomingCodes, latestCodes } = useTotpTimeline({
     secretKey,
     totpCode,

@@ -8,36 +8,37 @@ import {
   VStack,
 } from "@chakra-ui/react";
 import { useState } from "react";
+import type { TotpHistoryResult } from "../types";
 import checkIfTotpExisted from "./checkIfTotpExisted";
 
-export default function TotpHistoryChecker() {
-  const period = createListCollection({
-    items: [
-      { label: "1 day", value: 1 },
-      { label: "3 days", value: 3 },
-      { label: "5 days", value: 5 },
-      { label: "7 days", value: 7 },
-    ],
-  });
+const periodCollection = createListCollection({
+  items: [
+    { label: "1 day", value: "1" },
+    { label: "3 days", value: "3" },
+    { label: "5 days", value: "5" },
+    { label: "7 days", value: "7" },
+  ],
+});
 
+export default function TotpHistoryChecker() {
   const [secretKey, setSecretKey] = useState("");
   const [totpCode, setTotpCode] = useState("");
   const [selectedPeriod, setSelectedPeriod] = useState(1);
-  const [result, setResult] = useState(null);
+  const [result, setResult] = useState<TotpHistoryResult | null>(null);
   const [hasInvalidSecretKey, setHasInvalidSecretKey] = useState(false);
   const [isInProgress, setIsInProgress] = useState(false);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     setHasInvalidSecretKey(false);
     e.preventDefault();
     setIsInProgress(true);
     try {
-      const result = await checkIfTotpExisted(
+      const checkResult = await checkIfTotpExisted(
         secretKey,
         totpCode,
         selectedPeriod,
       );
-      setResult(result);
+      setResult(checkResult);
     } catch {
       setHasInvalidSecretKey(true);
       return;
@@ -46,7 +47,7 @@ export default function TotpHistoryChecker() {
     }
   };
 
-  const handleTotpCodeInput = (e) => {
+  const handleTotpCodeInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     const totpCodeValue = e.target.value.replace(/\D+/, "");
     setTotpCode(totpCodeValue);
   };
@@ -58,7 +59,7 @@ export default function TotpHistoryChecker() {
           <Field.Root
             w={{ base: "200px", md: "md" }}
             maxW="md"
-            required={true}
+            required
             invalid={hasInvalidSecretKey}
             disabled={isInProgress}
           >
@@ -77,7 +78,7 @@ export default function TotpHistoryChecker() {
           <Field.Root
             maxW="md"
             w={{ base: "200px", md: "md" }}
-            required={true}
+            required
             disabled={isInProgress}
           >
             <Field.Label>TOTP Code</Field.Label>
@@ -93,17 +94,20 @@ export default function TotpHistoryChecker() {
 
           <Field.Root
             maxW="md"
-            required={true}
+            required
             disabled={isInProgress}
             w={{ base: "200px", md: "md" }}
           >
             <Field.Label>Period (Days)</Field.Label>
             <Select.Root
-              defaultValue={[1]}
-              collection={period}
-              value={[selectedPeriod]}
+              defaultValue={["1"]}
+              collection={periodCollection}
+              value={[String(selectedPeriod)]}
               onValueChange={(details) => {
-                setSelectedPeriod(details.value[0]);
+                const value = details.value[0];
+                if (value) {
+                  setSelectedPeriod(Number(value));
+                }
               }}
             >
               <Select.HiddenSelect />
@@ -116,9 +120,8 @@ export default function TotpHistoryChecker() {
                 </Select.IndicatorGroup>
               </Select.Control>
               <Select.Positioner>
-                {" "}
                 <Select.Content>
-                  {period.items.map((item) => (
+                  {periodCollection.items.map((item) => (
                     <Select.Item key={item.value} item={item}>
                       {item.label}
                       <Select.ItemIndicator />
@@ -143,7 +146,7 @@ export default function TotpHistoryChecker() {
       </form>
 
       <Alert.Root
-        status={result ? (result?.found ? "success" : "error") : "info"}
+        status={result ? (result.found ? "success" : "error") : "info"}
         flexDirection="column"
         alignItems="center"
         justifyContent="center"

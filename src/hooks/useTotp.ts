@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import generateTotpCode from "../features/generateTotpCode";
+import type { UseTotpReturn } from "../types";
 
-export default function useTotp(secretKey) {
+export default function useTotp(secretKey: string): UseTotpReturn {
   const [totpCode, setTotpCode] = useState("");
   const [timeLeft, setTimeLeft] = useState(30);
   const [hasInvalidSecretKey, setHasInvalidSecretKey] = useState(false);

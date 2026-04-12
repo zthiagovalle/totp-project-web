@@ -1,9 +1,19 @@
-import { Box, Heading, Icon, Link, Tabs, Text, VStack } from "@chakra-ui/react";
-import { useState } from "react";
+import {
+  Box,
+  Heading,
+  Icon,
+  Link,
+  Spinner,
+  Tabs,
+  Text,
+  VStack,
+} from "@chakra-ui/react";
+import { lazy, Suspense, useState } from "react";
 import { LuClock, LuHistory } from "react-icons/lu";
-import TotpCodeGenerator from "./features/TotpCodeGenerator";
-import TotpCodeTimeline from "./features/TotpCodeTimeline";
-import TotpHistoryChecker from "./features/TotpHistoryChecker";
+
+const TotpCodeGenerator = lazy(() => import("./features/TotpCodeGenerator"));
+const TotpCodeTimeline = lazy(() => import("./features/TotpCodeTimeline"));
+const TotpHistoryChecker = lazy(() => import("./features/TotpHistoryChecker"));
 
 function App() {
   const [secretKey, setSecretKey] = useState("");
@@ -28,8 +38,8 @@ function App() {
       <Tabs.Root
         width={{ base: "95%", md: "80%" }}
         defaultValue="code-generator"
-        fitted={true}
-        lazyMount={true}
+        fitted
+        lazyMount
         colorPalette="blue"
         variant="subtle"
         size="lg"
@@ -59,17 +69,21 @@ function App() {
         </Tabs.List>
 
         <Tabs.Content value="code-generator" p={{ base: "2", md: "4" }}>
-          <VStack gap={{ base: "4", md: "8" }}>
-            <TotpCodeGenerator
-              secretKey={secretKey}
-              setSecretKey={setSecretKey}
-              setTotpCode={setTotpCode}
-            />
-            <TotpCodeTimeline secretKey={secretKey} totpCode={totpCode} />
-          </VStack>
+          <Suspense fallback={<Spinner size="xl" />}>
+            <VStack gap={{ base: "4", md: "8" }}>
+              <TotpCodeGenerator
+                secretKey={secretKey}
+                setSecretKey={setSecretKey}
+                setTotpCode={setTotpCode}
+              />
+              <TotpCodeTimeline secretKey={secretKey} totpCode={totpCode} />
+            </VStack>
+          </Suspense>
         </Tabs.Content>
         <Tabs.Content value="code-checker" p={{ base: "2", md: "4" }}>
-          <TotpHistoryChecker />
+          <Suspense fallback={<Spinner size="xl" />}>
+            <TotpHistoryChecker />
+          </Suspense>
         </Tabs.Content>
       </Tabs.Root>
 

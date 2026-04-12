@@ -11,13 +11,13 @@ A web-based TOTP (Time-based One-Time Password) utility built with React and Vit
 - [use-debounce](https://www.npmjs.com/package/use-debounce) for debounced state updates.
 - [react-icons](https://react-icons.github.io/react-icons/) for iconography.
 - [vite-plugin-node-polyfills](https://www.npmjs.com/package/vite-plugin-node-polyfills) for Node.js polyfills in the browser.
+- [Biome](https://biomejs.dev/) for linting and formatting.
 
 ## Project Structure
 
 ```
 .gitignore
-.prettierrc
-eslint.config.js
+biome.json
 index.html
 package.json
 README.md

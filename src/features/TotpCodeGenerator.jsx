@@ -1,15 +1,15 @@
 import {
-  Field,
-  Input,
-  Text,
-  Progress,
   Clipboard,
+  Field,
   IconButton,
+  Input,
   InputGroup,
+  Progress,
+  Text,
   VStack,
 } from "@chakra-ui/react";
+import { useEffect, useState } from "react";
 import { useDebounce } from "use-debounce";
-import { useState, useEffect } from "react";
 import useTotp from "../hooks/useTotp";
 
 export default function TotpCodeGenerator({

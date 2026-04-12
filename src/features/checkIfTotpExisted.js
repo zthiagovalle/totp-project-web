@@ -1,6 +1,6 @@
 import generateTotpCode from "./generateTotpCode";
 
-export default function checkIfTotpExisted(secretKey, totpCode, days) {
+export default async function checkIfTotpExisted(secretKey, totpCode, days) {
   if (!secretKey || !totpCode || !days) {
     throw new Error("All parameters (secretKey, totpCode, days) are required.");
   }
@@ -11,7 +11,7 @@ export default function checkIfTotpExisted(secretKey, totpCode, days) {
 
   for (let ts = startTs; ts <= now; ts += step) {
     try {
-      const { otp, expires } = generateTotpCode(secretKey, ts);
+      const { otp, expires } = await generateTotpCode(secretKey, ts);
       if (otp === totpCode) {
         const dateObj = new Date(ts);
         const date = dateObj.toLocaleDateString("pt-BR", {

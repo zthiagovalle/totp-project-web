@@ -1,6 +1,6 @@
-import { VStack, Tabs, Heading, Icon, Box, Link, Text } from "@chakra-ui/react";
-import { LuClock, LuHistory } from "react-icons/lu";
+import { Box, Heading, Icon, Link, Tabs, Text, VStack } from "@chakra-ui/react";
 import { useState } from "react";
+import { LuClock, LuHistory } from "react-icons/lu";
 import TotpCodeGenerator from "./features/TotpCodeGenerator";
 import TotpCodeTimeline from "./features/TotpCodeTimeline";
 import TotpHistoryChecker from "./features/TotpHistoryChecker";

@@ -1,10 +1,10 @@
 import {
   Alert,
   Button,
+  createListCollection,
   Field,
   Input,
   Select,
-  createListCollection,
   VStack,
 } from "@chakra-ui/react";
 import { useState } from "react";
@@ -27,12 +27,16 @@ export default function TotpHistoryChecker() {
   const [hasInvalidSecretKey, setHasInvalidSecretKey] = useState(false);
   const [isInProgress, setIsInProgress] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     setHasInvalidSecretKey(false);
     e.preventDefault();
     setIsInProgress(true);
     try {
-      const result = checkIfTotpExisted(secretKey, totpCode, selectedPeriod);
+      const result = await checkIfTotpExisted(
+        secretKey,
+        totpCode,
+        selectedPeriod,
+      );
       setResult(result);
     } catch {
       setHasInvalidSecretKey(true);

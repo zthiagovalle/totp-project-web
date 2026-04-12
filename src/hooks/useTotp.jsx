@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import generateTotpCode from "../features/generateTotpCode";
 
 export default function useTotp(secretKey) {
@@ -6,11 +6,11 @@ export default function useTotp(secretKey) {
   const [timeLeft, setTimeLeft] = useState(30);
   const [hasInvalidSecretKey, setHasInvalidSecretKey] = useState(false);
 
-  const generateCode = useCallback(() => {
+  const generateCode = useCallback(async () => {
     if (!secretKey) return;
 
     try {
-      const { otp, expires } = generateTotpCode(secretKey);
+      const { otp, expires } = await generateTotpCode(secretKey);
       setTotpCode(otp);
       setHasInvalidSecretKey(false);
 
@@ -25,7 +25,7 @@ export default function useTotp(secretKey) {
 
   useEffect(() => {
     setHasInvalidSecretKey(false);
-  }, [secretKey]);
+  }, []);
 
   useEffect(() => {
     if (!secretKey || hasInvalidSecretKey) {

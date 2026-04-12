@@ -1,13 +1,13 @@
 import {
-  Heading,
-  List,
   Badge,
+  Flex,
+  Heading,
+  Icon,
+  List,
   Skeleton,
   SkeletonText,
   Text,
-  Icon,
   VStack,
-  Flex,
 } from "@chakra-ui/react";
 import { MdAccessTime } from "react-icons/md";
 
@@ -26,8 +26,8 @@ export default function TotpCodeList({ title, codes, colorPalette }) {
       <Heading size="lg">{title}</Heading>
       <List.Root variant="plain" gap={3}>
         {codes?.length > 0
-          ? codes.map((item, index) => (
-              <List.Item key={index} gap={3}>
+          ? codes.map((item) => (
+              <List.Item key={item.code} gap={3}>
                 <Badge colorPalette={colorPalette} size="md">
                   {item.code}
                 </Badge>
@@ -40,6 +40,7 @@ export default function TotpCodeList({ title, codes, colorPalette }) {
               </List.Item>
             ))
           : [...Array(5)].map((_, index) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: skeleton items are static placeholders with no unique id
               <List.Item key={index} gap={3}>
                 <Skeleton height="24px" width="80px" borderRadius="md" />
                 <Flex gap={3} flexDirection="row">
